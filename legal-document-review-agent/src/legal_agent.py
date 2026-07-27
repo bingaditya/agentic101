@@ -6,24 +6,44 @@ import logging
 from typing import Dict, Any, List
 from datetime import datetime
 import json
+import requests
 
 from rag_pipeline import LegalRAGPipeline
+from config import settings
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+# Grok SDK Models for legal analysis
+GROK_MODELS = {
+    "compound": "grok/compound",  # Best for legal reasoning (70K TPM)
+    "compound-mini": "grok/compound-mini",  # Faster, cheaper
+    "llama-70b": "llama-3.3-70b-versatile",  # Balanced option (12K TPM)
+    "llama-8b": "llama-3.1-8b-instant",  # High-volume, budget option (6K TPM)
+}
+
 
 class GrokLegalReviewAgent:
-    """Legal Document Review Agent powered by Grok"""
+    """Legal Document Review Agent powered by Grok (xAI)"""
 
-    def __init__(self, rag_pipeline: LegalRAGPipeline, grok_api_key: str = None):
+    def __init__(
+        self,
+        rag_pipeline: LegalRAGPipeline,
+        grok_api_key: str = None,
+        model: str = "compound",
+    ):
         self.rag_pipeline = rag_pipeline
-        self.grok_api_key = grok_api_key
+        self.grok_api_key = grok_api_key or settings.xai_api_key
+        self.model = GROK_MODELS.get(model, GROK_MODELS["compound"])
         self.review_history = []
+        self.api_endpoint = "https://api.x.ai/v1/chat/completions"
 
-        # For demo purposes, we'll show the structure without actual API call
-        # In production, integrate xAI's Grok API here
-        logger.info("Grok Legal Review Agent initialized")
+        if not self.grok_api_key:
+            logger.warning("No Grok API key provided. Using demo mode.")
+            self.demo_mode = True
+        else:
+            self.demo_mode = False
+            logger.info(f"Grok Legal Review Agent initialized with model: {self.model}")
 
     def generate_legal_analysis(
         self, query: str, document_context: Dict[str, Any]
@@ -40,25 +60,130 @@ class GrokLegalReviewAgent:
         # Prepare context for Grok
         context_text = self._prepare_context(rag_results, document_context)
 
-        # In production: call Grok API for reasoning
-        # grok_response = self._call_grok_api(context_text, query)
+        # Call Grok API for reasoning
+        if self.demo_mode:
+            grok_response = self._generate_demo_analysis(rag_results, query)
+        else:
+            grok_response = self._call_grok_api(context_text, query)
 
-        # Demo response structure (shows what Grok would generate)
+        # Build analysis with Grok insights
         analysis = {
             "timestamp": datetime.now().isoformat(),
             "query": query,
+            "model_used": self.model,
             "rag_context": rag_results,
             "legal_analysis": {
-                "summary": self._generate_summary(rag_results),
+                "summary": grok_response.get("summary", self._generate_summary(rag_results)),
                 "identified_clauses": self._analyze_clauses(rag_results),
-                "risk_assessment": self._assess_risks(rag_results),
-                "recommendations": self._generate_recommendations(rag_results),
+                "risk_assessment": grok_response.get(
+                    "risk_assessment", self._assess_risks(rag_results)
+                ),
+                "recommendations": grok_response.get(
+                    "recommendations", self._generate_recommendations(rag_results)
+                ),
+                "grok_analysis": grok_response.get("grok_analysis", ""),
             },
-            "reasoning_trace": "Grok reasoning would appear here",
+            "reasoning_trace": grok_response.get("reasoning", ""),
         }
 
         self.review_history.append(analysis)
         return analysis
+
+    def _call_grok_api(self, context_text: str, query: str) -> Dict[str, Any]:
+        """Call Grok API for legal analysis"""
+        logger.info(f"Calling Grok API with model: {self.model}")
+
+        prompt = f"""You are an expert legal document reviewer. Analyze the following legal clauses and provide:
+1. A clear summary of the key findings
+2. Identified risks (HIGH/MEDIUM/LOW)
+3. Specific actionable recommendations
+4. Any critical issues that require immediate attention
+
+Context:
+{context_text}
+
+User Query: {query}
+
+Provide your analysis in JSON format with keys: summary, risk_level, critical_issues, recommendations, analysis"""
+
+        try:
+            headers = {
+                "Authorization": f"Bearer {self.grok_api_key}",
+                "Content-Type": "application/json",
+            }
+
+            payload = {
+                "model": self.model,
+                "messages": [
+                    {"role": "system", "content": "You are an expert legal document reviewer."},
+                    {"role": "user", "content": prompt},
+                ],
+                "temperature": 0.7,
+                "max_tokens": 2000,
+            }
+
+            response = requests.post(self.api_endpoint, json=payload, headers=headers, timeout=30)
+            response.raise_for_status()
+
+            result = response.json()
+            content = result["choices"][0]["message"]["content"]
+
+            # Parse JSON from response
+            try:
+                analysis = json.loads(content)
+            except json.JSONDecodeError:
+                # Fallback if response isn't valid JSON
+                analysis = {
+                    "summary": content[:200],
+                    "risk_level": "MEDIUM",
+                    "critical_issues": [],
+                    "recommendations": [],
+                    "grok_analysis": content,
+                }
+
+            logger.info("Grok API call successful")
+            return {
+                "summary": analysis.get("summary", ""),
+                "risk_assessment": {
+                    "identified_risks": analysis.get("critical_issues", []),
+                    "risk_level": analysis.get("risk_level", "MEDIUM"),
+                    "critical_issues": analysis.get("critical_issues", []),
+                },
+                "recommendations": analysis.get("recommendations", []),
+                "grok_analysis": analysis.get("analysis", content),
+                "reasoning": content,
+            }
+
+        except requests.exceptions.RequestException as e:
+            logger.error(f"Grok API error: {e}")
+            # Fallback to demo mode
+            return self._generate_demo_analysis({}, query)
+
+    def _generate_demo_analysis(
+        self, rag_results: Dict[str, Any], query: str
+    ) -> Dict[str, Any]:
+        """Generate demo analysis when API key not available"""
+        logger.info("Using demo mode for analysis")
+
+        return {
+            "summary": f"[DEMO MODE] Document review for query: {query}. "
+            "Analyzed retrieved clauses for legal implications.",
+            "risk_assessment": {
+                "identified_risks": [
+                    "Unlimited liability exposure",
+                    "Indemnification obligations",
+                ],
+                "risk_level": "MEDIUM",
+                "critical_issues": ["Consider liability caps"],
+            },
+            "recommendations": [
+                "Cap liability to amount paid in prior 12 months",
+                "Add carve-outs for willful negligence",
+                "Clarify termination procedures",
+            ],
+            "grok_analysis": "[DEMO MODE] This is a placeholder. Connect Grok API key to see real analysis.",
+            "reasoning": "Demo mode enabled - add XAI_API_KEY to .env for full Grok integration",
+        }
 
     def _prepare_context(
         self, rag_results: Dict[str, Any], doc_context: Dict[str, Any]
