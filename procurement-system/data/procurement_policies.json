@@ -1,0 +1,51 @@
+{
+  "policies": [
+    {
+      "id": "P001",
+      "category": "IT",
+      "rule": "Single-source purchases over $10,000 require 3 competitive quotes",
+      "threshold": 10000,
+      "requirement": "3_quotes"
+    },
+    {
+      "id": "P002",
+      "category": "IT",
+      "rule": "Software licenses require vendor certification",
+      "threshold": 1000,
+      "requirement": "vendor_certified"
+    },
+    {
+      "id": "P003",
+      "category": "Office Supplies",
+      "rule": "Office supplies under $500 auto-approved",
+      "threshold": 500,
+      "requirement": "none"
+    },
+    {
+      "id": "P004",
+      "category": "Consulting",
+      "rule": "Consulting services over $5,000 require CFO approval",
+      "threshold": 5000,
+      "requirement": "cfo_approval"
+    },
+    {
+      "id": "P005",
+      "category": "Equipment",
+      "rule": "Capital equipment requires asset tagging",
+      "threshold": 2500,
+      "requirement": "asset_tag"
+    },
+    {
+      "id": "P006",
+      "category": "Travel",
+      "rule": "Travel over $2,000 requires manager approval",
+      "threshold": 2000,
+      "requirement": "manager_approval"
+    }
+  ],
+  "approval_thresholds": {
+    "auto_approve": 500,
+    "manager_approve": 5000,
+    "cfo_approve": 999999
+  }
+}
