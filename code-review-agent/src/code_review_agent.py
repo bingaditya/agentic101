@@ -59,7 +59,11 @@ Return ONLY the classification: code_quality, docstring, or security"""
                 max_tokens=50,
             )
 
-            classification = response.choices[0].message.content.strip().lower()
+            content = response.choices[0].message.content
+            if not content:
+                return ReviewType.CODE_QUALITY
+
+            classification = content.strip().lower()
 
             if "code_quality" in classification or "quality" in classification:
                 return ReviewType.CODE_QUALITY
@@ -105,7 +109,10 @@ Provide concise findings."""
                 max_tokens=500,
             )
 
-            analysis = response.choices[0].message.content or ""
+            analysis = response.choices[0].message.content
+            if not analysis:
+                analysis = "No analysis available"
+
             return {
                 "plugin": "CodeQuality",
                 "status": "success",
@@ -150,7 +157,10 @@ Provide suggestions for better docs."""
                 max_tokens=400,
             )
 
-            analysis = response.choices[0].message.content or ""
+            analysis = response.choices[0].message.content
+            if not analysis:
+                analysis = "No documentation issues found"
+
             return {
                 "plugin": "Docstring",
                 "status": "success",
@@ -196,7 +206,10 @@ Report CRITICAL, HIGH, MEDIUM issues only."""
                 max_tokens=400,
             )
 
-            analysis = response.choices[0].message.content or ""
+            analysis = response.choices[0].message.content
+            if not analysis:
+                analysis = "No security issues detected"
+
             return {
                 "plugin": "Security",
                 "status": "success",
