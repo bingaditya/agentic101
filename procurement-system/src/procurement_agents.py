@@ -92,7 +92,9 @@ class PolicyAgent:
 
     def _load_policies(self) -> Dict:
         """Load procurement policies from JSON"""
-        with open("data/procurement_policies.json") as f:
+        import os
+        policy_path = os.path.join(os.path.dirname(__file__), "..", "data", "procurement_policies.json")
+        with open(policy_path) as f:
             return json.load(f)
 
     def check_policy(self, vendor: str, amount: float, category: str) -> Dict[str, Any]:
@@ -222,7 +224,10 @@ class ApprovalOrchestrator:
 
     def _log_decision(self, record: Dict):
         """Log approval decision to CSV"""
-        log_file = "logs/approval_log.csv"
+        import os
+        log_dir = os.path.join(os.path.dirname(__file__), "..", "logs")
+        os.makedirs(log_dir, exist_ok=True)
+        log_file = os.path.join(log_dir, "approval_log.csv")
 
         # Create header if file doesn't exist
         if not os.path.exists(log_file):
