@@ -5,15 +5,27 @@ Minimal setup - works with just Groq SDK (no heavy ML libraries)
 """
 import os
 from groq import Groq
-from dotenv import load_dotenv
 
-load_dotenv()
+# Load .env file with proper encoding handling
+try:
+    from dotenv import load_dotenv
+    load_dotenv(encoding='utf-8-sig')  # Handle BOM
+except:
+    pass  # Continue even if dotenv fails
 
 # Initialize Groq client
 api_key = os.getenv("XAI_API_KEY")
-if not api_key:
-    print("[ERROR] XAI_API_KEY not found in .env")
-    print("[INFO] Add this to your .env file: XAI_API_KEY=gsk_your_key")
+if not api_key or api_key == "gsk_your_groq_api_key_here":
+    print("=" * 70)
+    print("[ERROR] XAI_API_KEY not configured")
+    print("=" * 70)
+    print("\nQuick fix:")
+    print("1. Run: python setup_api_key.py")
+    print("2. Enter your Groq API key")
+    print("3. Run: python quick_start.py")
+    print("\nOr manually edit .env and add:")
+    print("   XAI_API_KEY=gsk_your_groq_api_key_here")
+    print("\nGet your key at: https://console.groq.com\n")
     exit(1)
 
 client = Groq(api_key=api_key)
