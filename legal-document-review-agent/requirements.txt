@@ -9,5 +9,5 @@ python-dotenv==1.0.0
 requests==2.31.0
 pypdf==3.17.1
 rank-bm25==0.2.2
-xai-sdk==0.1.0
+groq==0.10.0
 pydantic-settings==2.1.0

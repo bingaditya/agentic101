@@ -16,16 +16,16 @@ from legal_agent import GrokLegalReviewAgent, GROK_MODELS
 
 
 def test_grok_api():
-    """Test Grok API integration"""
+    """Test Groq API integration"""
     print("=" * 70)
-    print("GROK API INTEGRATION TEST")
+    print("GROQ API INTEGRATION TEST")
     print("=" * 70)
 
     # Check API key
     api_key = settings.xai_api_key
     if not api_key:
         print("\n❌ ERROR: No XAI_API_KEY found in environment")
-        print("   Please add it to .env file: XAI_API_KEY=xai_...")
+        print("   Please add it to .env file: XAI_API_KEY=gsk_...")
         return False
 
     print(f"\n✓ API Key found (length: {len(api_key)} chars)")
@@ -41,8 +41,8 @@ def test_grok_api():
         print(f"❌ Error initializing RAG: {e}")
         return False
 
-    # Test each Grok model
-    print("\n[Step 2] Testing Grok Models...")
+    # Test each Groq model
+    print("\n[Step 2] Testing Groq Models...")
     print(f"\nAvailable models:")
     for name, model_id in GROK_MODELS.items():
         print(f"  • {name:15} → {model_id}")
@@ -58,10 +58,10 @@ def test_grok_api():
             pipeline, grok_api_key=api_key, model="llama-70b"
         )
 
-        print("Calling Grok API... (this may take 5-10 seconds)")
+        print("Calling Groq API... (this may take 5-10 seconds)")
         analysis = agent.generate_legal_analysis(test_query, {})
 
-        print("\n✓ SUCCESS! Grok API is working!\n")
+        print("\n✓ SUCCESS! Groq API is working!\n")
         print("Analysis Results:")
         print("-" * 70)
 
@@ -83,12 +83,12 @@ def test_grok_api():
                     print(f"  • {rec}")
 
             if "grok_analysis" in legal and legal["grok_analysis"]:
-                print(f"\nGrok Analysis:")
+                print(f"\nGroq Analysis:")
                 grok_text = legal["grok_analysis"]
                 print(f"  {grok_text[:300]}...")
 
         print("\n" + "=" * 70)
-        print("✓ GROK INTEGRATION TEST PASSED!")
+        print("✓ GROQ INTEGRATION TEST PASSED!")
         print("=" * 70)
         print(f"\nModel used: {analysis.get('model_used', 'unknown')}")
         print("You can now run: python src/main.py")
@@ -96,12 +96,12 @@ def test_grok_api():
         return True
 
     except Exception as e:
-        print(f"\n❌ ERROR during Grok API call: {e}")
+        print(f"\n❌ ERROR during Groq API call: {e}")
         print("\nPossible solutions:")
-        print("  1. Verify XAI_API_KEY is correct in .env file")
+        print("  1. Verify XAI_API_KEY is correct in .env file (should start with 'gsk_')")
         print("  2. Check your internet connection")
         print("  3. Ensure your API key has not been revoked")
-        print("  4. Check rate limits at console.x.ai")
+        print("  4. Check rate limits at console.groq.com")
         print(f"\nError details: {str(e)}")
         return False
 
@@ -131,7 +131,7 @@ def test_demo_mode():
         analysis = agent.generate_legal_analysis(test_query, {})
         print("✓ Demo mode working!\n")
         print("This shows fallback analysis structure.")
-        print("To enable real Grok analysis, add XAI_API_KEY to .env\n")
+        print("To enable real Groq analysis, add XAI_API_KEY to .env\n")
         return True
     except Exception as e:
         print(f"❌ Error: {e}")
