@@ -61,7 +61,9 @@ class PMOProjectStatusAgent:
 
     def _load_tool_schemas(self) -> List[Dict]:
         """Load tool schemas from JSON"""
-        with open("tool_schemas.json") as f:
+        import os
+        schema_path = os.path.join(os.path.dirname(__file__), "..", "tool_schemas.json")
+        with open(schema_path) as f:
             schemas = json.load(f)
         return schemas["tools"]
 

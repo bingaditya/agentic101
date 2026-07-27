@@ -51,26 +51,31 @@ Return ONLY valid JSON with these 4 fields."""
             )
 
             response_text = response.choices[0].message.content
-
-            # Parse JSON from response
-            try:
+                
+            # Handle None response
+            if not response_text:
+                response_text = ""
+            
+            # Remove markdown formatting
+            response_text = response_text.strip()
+            if response_text.startswith("```"):
+                response_text = response_text.split("```")[1]
+                if response_text.startswith("json"):
+                    response_text = response_text[4:].strip()
+            
+            # Parse JSON safely
+            if response_text:
                 data = json.loads(response_text)
-            except:
-                # Fallback: parse manually
-                data = {
-                    "vendor_name": "Unknown",
-                    "amount": 0,
-                    "category": "Other",
-                    "description": request_text[:100]
-                }
-
+            else:
+                data = {}
             return {
                 "status": "extracted",
-                "vendor_name": data.get("vendor_name", "Unknown"),
-                "amount": float(data.get("amount", 0)),
-                "category": data.get("category", "Other"),
-                "description": data.get("description", request_text[:100])
+                "vendor_name": data.get("vendor_name") or "Unknown",
+                "amount": float(data.get("amount") or 0),
+                "category": data.get("category") or "Other",
+                "description": data.get("description") or request_text[:100]
             }
+
 
         except Exception as e:
             logger.error(f"Intake error: {e}")
