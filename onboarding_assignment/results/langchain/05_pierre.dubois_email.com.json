@@ -1,0 +1,66 @@
+{
+  "timestamp": "2026-07-27T11:41:41.920960",
+  "customer_id": "pierre.dubois@email.com",
+  "customer_name": "Pierre Dubois",
+  "validation_result": {
+    "is_valid": true,
+    "errors": [],
+    "warnings": [],
+    "risk_level": "low",
+    "risk_score": 0.0
+  },
+  "welcome_email": {
+    "subject": "Welcome to Our Bank, Pierre!",
+    "body": "Dear Pierre,\n\nWelcome to Our Bank! We're excited to have you as a new savings account holder.\n\nACCOUNT SUMMARY:\n\u2022 Account Type: Savings\n\u2022 Initial Deposit: $10,000.00\n\u2022 Status: Active\n\nNEXT STEPS:\n1. Complete Know Your Customer (KYC) verification - Due within 1 day\n2. Confirm your email address\n3. Upload required identification and proof of address\n4. Schedule onboarding call with our relationship manager\n\nRESOURCES:\n\u2022 Help Center: support.ourbank.com/help\n\u2022 24/7 Support: 1-800-BANKING\n\nBest regards,\nCustomer Onboarding Team\nOur Bank",
+    "tone": "professional",
+    "personalization_level": "detailed",
+    "has_fabricated_offers": false,
+    "has_pii": false
+  },
+  "task_list": {
+    "customer_id": "pierre.dubois@email.com",
+    "total_tasks": 4,
+    "high_priority_count": 3,
+    "tasks": [
+      {
+        "task_id": "TASK-001",
+        "title": "KYC Verification",
+        "description": "Complete Know Your Customer verification",
+        "priority": "high",
+        "due_days": 1,
+        "assigned_to": "Compliance Team",
+        "category": "kyc"
+      },
+      {
+        "task_id": "TASK-002",
+        "title": "Email Confirmation",
+        "description": "Confirm email address",
+        "priority": "high",
+        "due_days": 0,
+        "assigned_to": "System",
+        "category": "communication"
+      },
+      {
+        "task_id": "TASK-003",
+        "title": "Document Upload",
+        "description": "Upload identification and proof of address",
+        "priority": "high",
+        "due_days": 2,
+        "assigned_to": "Document Team",
+        "category": "document"
+      },
+      {
+        "task_id": "TASK-004",
+        "title": "Onboarding Call",
+        "description": "Schedule onboarding call with relationship manager",
+        "priority": "medium",
+        "due_days": 3,
+        "assigned_to": "Onboarding Team",
+        "category": "communication"
+      }
+    ],
+    "estimated_completion_days": 3
+  },
+  "overall_status": "success",
+  "notes": "Onboarded via framework implementation"
+}

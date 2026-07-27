@@ -1,0 +1,73 @@
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Data
+data/contracts/*.pdf
+data/contracts/temp/
+chroma_db/
+
+# Cache
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Models (auto-downloaded)
+models/
+.cache/
+huggingface/
+
+# Logs
+*.log
+logs/
+
+# Reports
+legal_review_report.json
+*.xlsx
+
+# Temporary
+*.tmp
+temp/
+scratch/

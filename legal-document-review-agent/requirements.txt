@@ -1,0 +1,13 @@
+llama-index==0.9.65
+llama-index-vector-stores-chroma==0.1.9
+llama-index-embeddings-huggingface==0.1.11
+llama-index-llms-openai==0.1.21
+chromadb==0.4.24
+sentence-transformers==2.2.2
+pydantic==2.5.0
+python-dotenv==1.0.0
+requests==2.31.0
+pypdf==3.17.1
+rank-bm25==0.2.2
+xai-sdk==0.1.0
+pydantic-settings==2.1.0

@@ -1,0 +1,70 @@
+{
+    "VPN_CONNECTIVITY": {
+        "title": "VPN Connection Troubleshooting",
+        "runbook_steps": [
+            "1. Check internet connection is active",
+            "2. Verify VPN client is installed (Cisco AnyConnect v4.10+)",
+            "3. Try disconnecting and reconnecting",
+            "4. Clear VPN cache: Delete files in C:\\Users\\[username]\\AppData\\Local\\Cisco",
+            "5. Restart computer and try again",
+            "6. Check firewall settings allow VPN traffic"
+        ],
+        "common_errors": [
+            "Error 56: VPN gateway not reachable → Check internet, restart",
+            "Error 442: Failed to establish connection → Update VPN client",
+            "Timeout errors → Try different VPN server location"
+        ],
+        "escalation_criteria": "If error persists after step 5, escalate to Level 2"
+    },
+
+    "PASSWORD_RESET": {
+        "title": "Password Reset Procedure",
+        "runbook_steps": [
+            "1. Go to https://myaccount.microsoft.com",
+            "2. Click 'Security info' → 'Add sign-in method'",
+            "3. Choose verification method (email or phone)",
+            "4. Complete verification",
+            "5. Enter new password (min 12 chars, must include uppercase, number, special char)",
+            "6. Click 'Finish'"
+        ],
+        "common_errors": [
+            "Verification code not received → Check spam folder",
+            "Password doesn't meet requirements → Use stronger password"
+        ],
+        "escalation_criteria": "If account locked, escalate to Level 2"
+    },
+
+    "EMAIL_ISSUE": {
+        "title": "Email Troubleshooting",
+        "runbook_steps": [
+            "1. Check internet connection",
+            "2. Try accessing email via web (outlook.office365.com)",
+            "3. If web works but client doesn't → Restart Outlook",
+            "4. Clear Outlook cache: File → Options → Advanced → Clear Cache",
+            "5. Re-add email account in Outlook",
+            "6. Check 2FA/MFA settings"
+        ],
+        "common_errors": [
+            "Authentication failed → Check password, enable MFA",
+            "Outlook frozen → End task (Ctrl+Shift+Esc), restart"
+        ],
+        "escalation_criteria": "If web email also fails, escalate to Level 2"
+    },
+
+    "NETWORK_CONNECTIVITY": {
+        "title": "Network Connectivity Troubleshooting",
+        "runbook_steps": [
+            "1. Check ethernet cable connection (if wired)",
+            "2. Restart WiFi router (wait 2 minutes)",
+            "3. Check WiFi signal strength",
+            "4. Restart computer network adapter",
+            "5. Run ipconfig /all to check IP address",
+            "6. Ping 8.8.8.8 to test connection"
+        ],
+        "common_errors": [
+            "No WiFi signal → Move closer to router, check if WiFi is on",
+            "Limited connectivity → Forget network and reconnect"
+        ],
+        "escalation_criteria": "If all devices can't connect, escalate to Network team"
+    }
+}

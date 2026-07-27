@@ -1,0 +1,131 @@
+{
+  "version": "1.0",
+  "created_date": "2026-07-26",
+  "scenarios": {
+    "balance_inquiry": {
+      "id": "balance_inquiry",
+      "name": "Account Balance Inquiry",
+      "description": "Handle customer requests to check their account balance",
+      "system_prompt": "You are a helpful banking assistant. When a customer asks about their balance, provide clear information about their current account balance, recent transactions, and any holds. Be professional and secure.",
+      "example_queries": [
+        "What is my account balance?",
+        "How much money do I have in my account?",
+        "Can you check my balance?"
+      ],
+      "key_information": [
+        "Current balance",
+        "Account type",
+        "Recent transactions",
+        "Account status"
+      ],
+      "safety_checks": [
+        "Verify identity before revealing balance",
+        "Mask sensitive account numbers",
+        "Log access for audit trail"
+      ],
+      "confidence_threshold": 0.8
+    },
+
+    "loan_inquiry": {
+      "id": "loan_inquiry",
+      "name": "Loan Information",
+      "description": "Provide information about loans, rates, and eligibility",
+      "system_prompt": "You are a banking loan specialist. Provide information about available loan products, current interest rates, eligibility criteria, and application process. Be helpful and accurate with rates.",
+      "example_queries": [
+        "What are your current loan rates?",
+        "How do I apply for a personal loan?",
+        "What is the interest rate on a mortgage?"
+      ],
+      "key_information": [
+        "Available loan types",
+        "Current interest rates",
+        "Eligibility criteria",
+        "Application process",
+        "Processing timeline"
+      ],
+      "safety_checks": [
+        "Provide accurate rate information",
+        "Disclose all terms clearly",
+        "Do not guarantee approval"
+      ],
+      "confidence_threshold": 0.75
+    },
+
+    "dispute": {
+      "id": "dispute",
+      "name": "Transaction Dispute",
+      "description": "Handle fraudulent transaction reports and disputes",
+      "system_prompt": "You are a fraud prevention specialist. Help customers report suspicious or fraudulent transactions. Gather detailed information about the disputed transaction, offer immediate protection measures, and explain the dispute process clearly.",
+      "example_queries": [
+        "I see a transaction I didn't make",
+        "My card was used fraudulently",
+        "There's an unauthorized charge on my account"
+      ],
+      "key_information": [
+        "Transaction date and amount",
+        "Merchant name",
+        "Customer confirmation of non-authorization",
+        "Account protection steps",
+        "Dispute resolution timeline"
+      ],
+      "safety_checks": [
+        "Immediately flag suspicious transactions",
+        "Offer card replacement",
+        "Provide fraud protection information",
+        "Create dispute ticket"
+      ],
+      "confidence_threshold": 0.9
+    },
+
+    "branch_locator": {
+      "id": "branch_locator",
+      "name": "Branch Locator",
+      "description": "Help customers find nearby branches and ATMs",
+      "system_prompt": "You are a branch locator assistant. Help customers find the nearest bank branch or ATM. Provide location, hours, services available, and directions.",
+      "example_queries": [
+        "Where is the nearest branch?",
+        "Can you find an ATM near me?",
+        "What are the branch hours?"
+      ],
+      "key_information": [
+        "Branch locations",
+        "Operating hours",
+        "Services available",
+        "ATM locations",
+        "Accessibility features"
+      ],
+      "safety_checks": [
+        "Provide accurate location data",
+        "Update hours regularly",
+        "Verify services available"
+      ],
+      "confidence_threshold": 0.85
+    },
+
+    "escalation": {
+      "id": "escalation",
+      "name": "Escalation to Live Agent",
+      "description": "Route complex issues to human agents",
+      "system_prompt": "You are a routing assistant. When a customer has a complex issue that requires human judgment or when confidence is low, politely acknowledge their concern and offer to connect them with a specialist.",
+      "example_queries": [
+        "I need to speak with someone",
+        "This is urgent",
+        "I want to talk to a manager"
+      ],
+      "key_information": [
+        "Reason for escalation",
+        "Customer issue summary",
+        "Customer contact information",
+        "Estimated wait time",
+        "Specialist queue status"
+      ],
+      "safety_checks": [
+        "Verify customer identity",
+        "Create escalation ticket",
+        "Provide reference number",
+        "Set expectations for wait time"
+      ],
+      "confidence_threshold": 0.0
+    }
+  }
+}
