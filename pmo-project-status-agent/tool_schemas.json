@@ -1,0 +1,101 @@
+{
+  "tools": [
+    {
+      "name": "get_sprint_burndown",
+      "description": "Retrieves Azure DevOps sprint burndown chart data via Power Automate flow",
+      "type": "function",
+      "function": {
+        "name": "get_sprint_burndown",
+        "description": "Get sprint progress data including completed vs remaining work",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string",
+              "description": "Azure DevOps project identifier (required)"
+            },
+            "sprint_id": {
+              "type": "string",
+              "description": "Sprint ID to fetch burndown for (required)"
+            },
+            "include_velocity": {
+              "type": "boolean",
+              "description": "Include team velocity metrics (optional, default: false)"
+            }
+          },
+          "required": ["project_id", "sprint_id"]
+        }
+      }
+    },
+    {
+      "name": "get_milestone_dates",
+      "description": "Retrieves project milestone dates from Microsoft Outlook calendar via Graph API",
+      "type": "function",
+      "function": {
+        "name": "get_milestone_dates",
+        "description": "Get upcoming milestone dates and delivery dates from team calendar",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "calendar_id": {
+              "type": "string",
+              "description": "Outlook calendar ID (required)"
+            },
+            "days_ahead": {
+              "type": "integer",
+              "description": "Number of days to look ahead (optional, default: 30)"
+            },
+            "filter_by_category": {
+              "type": "string",
+              "description": "Filter milestones by category (optional)"
+            }
+          },
+          "required": ["calendar_id"]
+        }
+      }
+    },
+    {
+      "name": "get_risk_register",
+      "description": "Retrieves risk register entries from Dataverse custom action",
+      "type": "function",
+      "function": {
+        "name": "get_risk_register",
+        "description": "Get active project risks, impact level, and mitigation status",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "project_id": {
+              "type": "string",
+              "description": "Project identifier in Dataverse (required)"
+            },
+            "risk_level": {
+              "type": "string",
+              "enum": ["HIGH", "MEDIUM", "LOW"],
+              "description": "Filter by risk level (optional)"
+            },
+            "include_mitigations": {
+              "type": "boolean",
+              "description": "Include mitigation plans (optional, default: true)"
+            }
+          },
+          "required": ["project_id"]
+        }
+      }
+    }
+  ],
+  "error_responses": {
+    "DevOps_API_Error": {
+      "fallback": "Use cached last known status",
+      "cache_ttl": 3600,
+      "message": "Azure DevOps API unavailable. Using last cached burndown data."
+    },
+    "Graph_API_Error": {
+      "fallback": "Skip milestone check",
+      "message": "Calendar unavailable. Check milestones manually."
+    },
+    "Dataverse_Error": {
+      "fallback": "Skip risk assessment",
+      "message": "Risk register unavailable. Escalate risks manually."
+    }
+  }
+}
